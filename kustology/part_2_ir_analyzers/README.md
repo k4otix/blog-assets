@@ -1,4 +1,4 @@
-# Part 2: Beyond the Syntax Tree — Writing IR Analyzers for KQL
+# Part 2: Why Valid KQL Still Fails in Production
 
 Companion scripts, tests, and pinned outputs for Part 2 of the [Kustology](https://github.com/k4otix/kustology) blog series, running three Tier-2 IR analyzers (lineage, semantic hashing, and structural contradictions with deployment context) across Microsoft Sentinel's public catalog.
 
