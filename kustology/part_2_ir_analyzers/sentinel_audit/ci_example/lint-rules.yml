@@ -1,0 +1,20 @@
+# .github/workflows/lint-rules.yml
+name: lint-rules
+on: pull_request
+jobs:
+  kql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "8.0.x" }
+      - run: pip install 'kustology[ir]' pyyaml
+      - name: Lint changed rules
+        run: |
+          # -z: NUL-separated, unquoted paths (spaces, brackets, non-ASCII all survive)
+          git diff -z --name-only --diff-filter=AM origin/${{ github.base_ref }}... \
+            | grep -zEi '/(analytics? rules|hunting queries)/[^/]*\.ya?ml$' \
+            | xargs -0 -r python kustology/part_2_ir_analyzers/sentinel_audit/ci_example/lint_rules.py

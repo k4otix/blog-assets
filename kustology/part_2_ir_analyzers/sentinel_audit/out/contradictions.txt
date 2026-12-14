@@ -1,0 +1,42 @@
+Azure-Sentinel @ 0309771b; 5253 queries (2431 rules, 1446 hunts, 1376 parsers)
+
+  rule   text only    error   1
+  rule   with context error   7
+  rule   with context info    53
+  rule   with context warning 4
+
+[error] (rule, with context) Cisco ISE/Analytic Rules/CiscoISECmdExecutionWithHighestPrivilegesNewIP.yaml
+    empty-range: `TimeGenerated > ago(5m)` (queryPeriod 5m) and `TimeGenerated between (ago(lbperiod) .. ago(lbtime))` can't both hold; `!in` against it is always true: every value looks new.
+
+[error] (rule, with context) Cisco ISE/Analytic Rules/CiscoISECmdExecutionWithHighestPrivilegesNewUser.yaml
+    empty-range: `TimeGenerated > ago(5m)` (queryPeriod 5m) and `TimeGenerated between (ago(lbperiod) .. ago(lbtime))` can't both hold; `!in` against it is always true: every value looks new.
+
+[error] (rule, with context) Cisco ISE/Analytic Rules/CiscoISEDeviceChangedIP.yaml
+    empty-range: `TimeGenerated > ago(1h)` (queryPeriod 1h) and `TimeGenerated between (ago(lbtime_48h) .. ago(lbtime_24h))` can't both hold; the main pipeline is empty: the rule can never fire.
+
+[error] (rule, with context) Cisco ISE/Analytic Rules/CiscoISEDevicePostureStatusChanged.yaml
+    empty-range: `TimeGenerated > ago(15m)` (queryPeriod 15m) and `TimeGenerated between (ago(lbtime_48h) .. ago(lbtime_24h))` can't both hold; `in` against it is always false; the main pipeline is empty: the rule can never fire.
+
+[error] (rule, with context) CyberArkEPM/Analytic Rules/CyberArkEPMRareProcInternetAccess.yaml
+    empty-range: `TimeGenerated > ago(30m)` (queryPeriod 30m) and `TimeGenerated between (ago(lb_period) .. ago(q_time))` can't both hold; `!in` against it is always true: every value looks new.
+
+[error] (rule, text only) OracleDatabaseAudit/Analytic Rules/OracleDBAuditRareUserActivity.yaml
+    `TimeGenerated between (ago(lbtime_14d) .. ago(lbtime_14d))` is a single instant: it matches no rows; `in` against it is always false; the main pipeline is empty: the rule can never fire.
+
+[error] (rule, with context) Tailscale (CCF)/Analytic Rules/TailscalePremiumUnexpectedExitNodeEgress.yaml
+    empty-range: `TimeGenerated > ago(1h)` (queryPeriod 1h) and `TimeGenerated between (ago(baseline + recent) .. ago(recent))` can't both hold; `join kind=leftanti` against it lets every row through: "new" or "rare" means "any".
+
+[error] (rule, with context) eDCRule/Analytic Rules/[Entra ID] Suspicious Continuous OAuth Token Usage.yaml
+    empty-range: `TimeGenerated > ago(1d)` (queryPeriod 1d) and `TimeGenerated between (ago(14d) .. ago(1d))` can't both hold; `join kind=inner` against it returns nothing; the main pipeline is empty: the rule can never fire.
+
+[warning] (rule, with context) GitHub/Analytic Rules/GitHub - Activities from Infrequent Country.yaml
+    `TimeGenerated between (ago(EndLearningTime) .. ago(StartTime))` is clipped by queryPeriod 7d: only 167h of the 7d window is visible.
+
+[warning] (rule, with context) GitLab/Analytic Rules/GitLab_Repo_Deletion.yaml
+    `TimeGenerated between (ago(EndLearningTime) .. ago(StartTime))` is clipped by queryPeriod 1d: only 23h of the 7d window is visible.
+
+[warning] (rule, with context) Tailscale (CCF)/Analytic Rules/TailscaleDeviceAdvertisingSubnetRoutes.yaml
+    `TimeGenerated between (ago(1d + 1h) .. ago(1h))` is clipped by queryPeriod 1d: only 23h of the 1d window is visible.
+
+[warning] (rule, with context) UniFi Site Manager (CCF)/Analytic Rules/UniFiCloudMultipleDevicesOffline.yaml
+    `TimeGenerated between (ago(45m) .. ago(15m))` is clipped by queryPeriod 30m: only 15m of the 30m window is visible.

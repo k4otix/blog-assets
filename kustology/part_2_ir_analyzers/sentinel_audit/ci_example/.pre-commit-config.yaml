@@ -1,0 +1,10 @@
+# Copy to the repository root as .pre-commit-config.yaml; pre-commit only reads it there.
+repos:
+  - repo: local
+    hooks:
+      - id: kql-lint
+        name: Lint Sentinel rule KQL with kustology
+        entry: python kustology/part_2_ir_analyzers/sentinel_audit/ci_example/lint_rules.py
+        language: python
+        additional_dependencies: ["kustology[ir]", "pyyaml"]
+        files: '(?i)/(analytics? rules|hunting queries)/.*\.ya?ml$'

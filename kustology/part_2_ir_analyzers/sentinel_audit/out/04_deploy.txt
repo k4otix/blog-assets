@@ -1,0 +1,201 @@
+Azure-Sentinel @ 0309771b; 2465 table schemas (945 from learn.microsoft.com)
+Deployment: Microsoft Entra ID, Windows Security Events
+Loaded 95 rules, 50 hunts, 676 parsers
+
+Load-bearing columns (analytic rules that go blind if this column breaks):
+    53  AuditLogs.InitiatedBy
+    51  AuditLogs.TargetResources
+    50  AuditLogs.OperationName
+    43  AuditLogs.TimeGenerated
+    31  AuditLogs.Result
+    21  AuditLogs.Category
+    19  SecurityEvent.EventID
+    19  SecurityEvent.Computer
+    19  AuditLogs.AdditionalDetails
+    17  SecurityEvent.TimeGenerated
+    14  AuditLogs.CorrelationId
+    13  SecurityEvent.AccountName
+
+table                              rules  cols  read  unread  DCR  notes   (unread excludes system columns)
+AuditLogs                             53    31    17      11  yes  
+SecurityEvent                         19   228    71     155  yes  
+SigninLogs                             8    97    28      66  yes  
+IdentityInfo                           5    57     9      44  yes  
+BehaviorAnalytics                      5    33    13      14  yes  
+AADNonInteractiveUserSignInLogs        3    87    21      62  yes  
+Event                                  2    22    14       5  yes  
+ADFSSignInLogs                         1    47    16      26  yes  
+DeviceInfo                             1    54     5      44  yes  
+AADServicePrincipalSignInLogs          1    46    14      27  yes  
+DeviceProcessEvents                    1    74    56      14  yes  
+
+SecurityEvent: 155 of 228 columns are never read by any rule, hunt or parser (plus 2 unread system columns, which a transform must keep).
+
+DCR transformKql (validated by binding against the SecurityEvent schema):
+
+source
+| project-away
+    ['AccountExpires'],
+    ['AccountSessionIdentifier'],
+    ['AdditionalInfo'],
+    ['AdditionalInfo2'],
+    ['AllowedToDelegateTo'],
+    ['Attributes'],
+    ['AuditPolicyChanges'],
+    ['AuditsDiscarded'],
+    ['AuthenticationLevel'],
+    ['AuthenticationProvider'],
+    ['AuthenticationServer'],
+    ['AuthenticationService'],
+    ['AuthenticationType'],
+    ['AzureDeploymentID'],
+    ['CACertificateHash'],
+    ['CalledStationID'],
+    ['CallerProcessId'],
+    ['CallerProcessName'],
+    ['CallingStationID'],
+    ['CAPublicKeyHash'],
+    ['CategoryId'],
+    ['CertificateDatabaseHash'],
+    ['ClassId'],
+    ['ClassName'],
+    ['ClientAddress'],
+    ['ClientIPAddress'],
+    ['ClientName'],
+    ['CompatibleIds'],
+    ['Correlation'],
+    ['DCDNSName'],
+    ['DeviceDescription'],
+    ['DeviceId'],
+    ['DisplayName'],
+    ['Disposition'],
+    ['DomainBehaviorVersion'],
+    ['DomainName'],
+    ['DomainPolicyChanged'],
+    ['DomainSid'],
+    ['EAPType'],
+    ['ElevatedToken'],
+    ['ErrorCode'],
+    ['EventLevelName'],
+    ['EventRecordId'],
+    ['ExtendedQuarantineState'],
+    ['FailureReason'],
+    ['FileHash'],
+    ['FilePath'],
+    ['FilePathNoUser'],
+    ['Filter'],
+    ['ForceLogoff'],
+    ['Fqbn'],
+    ['FullyQualifiedSubjectMachineName'],
+    ['FullyQualifiedSubjectUserName'],
+    ['GroupMembership'],
+    ['HardwareIds'],
+    ['HomeDirectory'],
+    ['HomePath'],
+    ['InterfaceUuid'],
+    ['IpPort'],
+    ['KeyLength'],
+    ['Keywords'],
+    ['LmPackageName'],
+    ['LocationInformation'],
+    ['LockoutDuration'],
+    ['LockoutObservationWindow'],
+    ['LockoutThreshold'],
+    ['LoggingResult'],
+    ['LogonGuid'],
+    ['LogonHours'],
+    ['LogonID'],
+    ['MachineAccountQuota'],
+    ['MachineInventory'],
+    ['MachineLogon'],
+    ['MaxPasswordAge'],
+    ['MinPasswordAge'],
+    ['MinPasswordLength'],
+    ['MixedDomainMode'],
+    ['NASIdentifier'],
+    ['NASIPv4Address'],
+    ['NASIPv6Address'],
+    ['NASPort'],
+    ['NASPortType'],
+    ['NetworkPolicyName'],
+    ['NewDate'],
+    ['NewMaxUsers'],
+    ['NewRemark'],
+    ['NewShareFlags'],
+    ['NewUacValue'],
+    ['OemInformation'],
+    ['OldMaxUsers'],
+    ['OldRemark'],
+    ['OldShareFlags'],
+    ['OldUacValue'],
+    ['Opcode'],
+    ['PackageName'],
+    ['PasswordHistoryLength'],
+    ['PasswordLastSet'],
+    ['PasswordProperties'],
+    ['PreviousDate'],
+    ['PrimaryGroupId'],
+    ['PrivateKeyUsageCount'],
+    ['ProfilePath'],
+    ['ProtocolSequence'],
+    ['ProxyPolicyName'],
+    ['QuarantineHelpURL'],
+    ['QuarantineSessionID'],
+    ['QuarantineSessionIdentifier'],
+    ['QuarantineState'],
+    ['QuarantineSystemHealthResult'],
+    ['RemoteIpAddress'],
+    ['RemotePort'],
+    ['Requester'],
+    ['RequestId'],
+    ['RestrictedAdminMode'],
+    ['RowsDeleted'],
+    ['SamAccountName'],
+    ['ScriptPath'],
+    ['SecurityDescriptor'],
+    ['ServiceAccount'],
+    ['ServiceFileName'],
+    ['ServiceName'],
+    ['ServiceStartType'],
+    ['ServiceType'],
+    ['SessionName'],
+    ['ShareLocalPath'],
+    ['SidHistory'],
+    ['StorageAccount'],
+    ['SubcategoryGuid'],
+    ['SubcategoryId'],
+    ['Subject'],
+    ['SubjectKeyIdentifier'],
+    ['SubjectMachineSID'],
+    ['SystemProcessId'],
+    ['SystemThreadId'],
+    ['SystemUserId'],
+    ['TableId'],
+    ['TargetLinkedLogonId'],
+    ['TargetLogonGuid'],
+    ['TargetOutboundDomainName'],
+    ['TargetOutboundUserName'],
+    ['TargetUser'],
+    ['TemplateContent'],
+    ['TemplateDSObjectFQDN'],
+    ['TemplateInternalName'],
+    ['TemplateOID'],
+    ['TemplateSchemaVersion'],
+    ['TemplateVersion'],
+    ['TransmittedServices'],
+    ['UserAccountControl'],
+    ['UserParameters'],
+    ['UserWorkstations'],
+    ['VendorIds'],
+    ['Version'],
+    ['VirtualAccount'],
+    ['Workstation']
+
+Run this in your workspace to price it:
+
+['SecurityEvent']
+| where TimeGenerated > ago(1d)
+| summarize TotalBytes = sum(estimate_data_size(*)), UnreadBytes = sum(estimate_data_size(['AccountExpires'], ['AccountSessionIdentifier'], ['AdditionalInfo'], ['AdditionalInfo2'], ['AllowedToDelegateTo'], ['Attributes'], ['AuditPolicyChanges'], ['AuditsDiscarded'], ['AuthenticationLevel'], ['AuthenticationProvider'], ['AuthenticationServer'], ['AuthenticationService'], ['AuthenticationType'], ['AzureDeploymentID'], ['CACertificateHash'], ['CalledStationID'], ['CallerProcessId'], ['CallerProcessName'], ['CallingStationID'], ['CAPublicKeyHash'], ['CategoryId'], ['CertificateDatabaseHash'], ['ClassId'], ['ClassName'], ['ClientAddress'], ['ClientIPAddress'], ['ClientName'], ['CompatibleIds'], ['Correlation'], ['DCDNSName'], ['DeviceDescription'], ['DeviceId'], ['DisplayName'], ['Disposition'], ['DomainBehaviorVersion'], ['DomainName'], ['DomainPolicyChanged'], ['DomainSid'], ['EAPType'], ['ElevatedToken'], ['ErrorCode'], ['EventLevelName'], ['EventRecordId'], ['ExtendedQuarantineState'], ['FailureReason'], ['FileHash'], ['FilePath'], ['FilePathNoUser'], ['Filter'], ['ForceLogoff'], ['Fqbn'], ['FullyQualifiedSubjectMachineName'], ['FullyQualifiedSubjectUserName'], ['GroupMembership'], ['HardwareIds'], ['HomeDirectory'], ['HomePath'], ['InterfaceUuid'], ['IpPort'], ['KeyLength'], ['Keywords'], ['LmPackageName'], ['LocationInformation'], ['LockoutDuration'], ['LockoutObservationWindow'], ['LockoutThreshold'], ['LoggingResult'], ['LogonGuid'], ['LogonHours'], ['LogonID'], ['MachineAccountQuota'], ['MachineInventory'], ['MachineLogon'], ['MaxPasswordAge'], ['MinPasswordAge'], ['MinPasswordLength'], ['MixedDomainMode'], ['NASIdentifier'], ['NASIPv4Address'], ['NASIPv6Address'], ['NASPort'], ['NASPortType'], ['NetworkPolicyName'], ['NewDate'], ['NewMaxUsers'], ['NewRemark'], ['NewShareFlags'], ['NewUacValue'], ['OemInformation'], ['OldMaxUsers'], ['OldRemark'], ['OldShareFlags'], ['OldUacValue'], ['Opcode'], ['PackageName'], ['PasswordHistoryLength'], ['PasswordLastSet'], ['PasswordProperties'], ['PreviousDate'], ['PrimaryGroupId'], ['PrivateKeyUsageCount'], ['ProfilePath'], ['ProtocolSequence'], ['ProxyPolicyName'], ['QuarantineHelpURL'], ['QuarantineSessionID'], ['QuarantineSessionIdentifier'], ['QuarantineState'], ['QuarantineSystemHealthResult'], ['RemoteIpAddress'], ['RemotePort'], ['Requester'], ['RequestId'], ['RestrictedAdminMode'], ['RowsDeleted'], ['SamAccountName'], ['ScriptPath'], ['SecurityDescriptor'], ['ServiceAccount'], ['ServiceFileName'], ['ServiceName'], ['ServiceStartType'], ['ServiceType'], ['SessionName'], ['ShareLocalPath'], ['SidHistory'], ['StorageAccount'], ['SubcategoryGuid'], ['SubcategoryId'], ['Subject'], ['SubjectKeyIdentifier'], ['SubjectMachineSID'], ['SystemProcessId'], ['SystemThreadId'], ['SystemUserId'], ['TableId'], ['TargetLinkedLogonId'], ['TargetLogonGuid'], ['TargetOutboundDomainName'], ['TargetOutboundUserName'], ['TargetUser'], ['TemplateContent'], ['TemplateDSObjectFQDN'], ['TemplateInternalName'], ['TemplateOID'], ['TemplateSchemaVersion'], ['TemplateVersion'], ['TransmittedServices'], ['UserAccountControl'], ['UserParameters'], ['UserWorkstations'], ['VendorIds'], ['Version'], ['VirtualAccount'], ['Workstation']))
+| extend UnreadShare = round(100.0 * UnreadBytes / TotalBytes, 1)
+
+heat map -> /Users/eddie/Documents/projects/kustology_blog/part_2/out/deploy_heatmap.png

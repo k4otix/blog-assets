@@ -1,0 +1,212 @@
+Azure-Sentinel @ 0309771b: 2431 analytic rules
+
+Exact semantic duplicates: 32 groups, 76 rules (23 groups span more than one solution)
+  x3  Alsid For AD/Analytic Rules/ADAttacksPathways.yaml | Tenable App/Analytic Rules/TIEADAttacksPathways.yaml | TenableAD/Analytic Rules/TenableAdADAttacksPathways.yaml
+  x3  Alsid For AD/Analytic Rules/DCShadow.yaml | Tenable App/Analytic Rules/TIEDCShadow.yaml | TenableAD/Analytic Rules/TenableAdDCShadow.yaml
+  x3  Alsid For AD/Analytic Rules/DCSync.yaml | Tenable App/Analytic Rules/TIEDCSync.yaml | TenableAD/Analytic Rules/TenableAdDCSync.yaml
+  x3  Alsid For AD/Analytic Rules/GoldenTicket.yaml | Tenable App/Analytic Rules/TIEGoldenTicket.yaml | TenableAD/Analytic Rules/TenableAdGoldenTicket.yaml
+  x3  Alsid For AD/Analytic Rules/IndicatorsOfAttack.yaml | Tenable App/Analytic Rules/TIEIndicatorsOfAttack.yaml | TenableAD/Analytic Rules/TenableAdIndicatorsOfAttack.yaml
+  x3  Alsid For AD/Analytic Rules/IndicatorsOfExposures.yaml | Tenable App/Analytic Rules/TIEIndicatorsOfExposures.yaml | TenableAD/Analytic Rules/TenableAdIndicatorsOfExposures.yaml
+  x3  Alsid For AD/Analytic Rules/LSASSMemory.yaml | Tenable App/Analytic Rules/TIELSASSMemory.yaml | TenableAD/Analytic Rules/TenableAdLSASSMemory.yaml
+  x3  Alsid For AD/Analytic Rules/PasswordGuessing.yaml | Tenable App/Analytic Rules/TIEPasswordGuessing.yaml | TenableAD/Analytic Rules/TenableAdPasswordGuessing.yaml
+  x3  Alsid For AD/Analytic Rules/PasswordIssues.yaml | Tenable App/Analytic Rules/TIEPasswordIssues.yaml | TenableAD/Analytic Rules/TenableAdPasswordIssues.yaml
+  x3  Alsid For AD/Analytic Rules/PasswordSpraying.yaml | Tenable App/Analytic Rules/TIEPasswordSpraying.yaml | TenableAD/Analytic Rules/TenableAdPasswordSpraying.yaml
+  x3  Alsid For AD/Analytic Rules/PrivilegedAccountIssues.yaml | Tenable App/Analytic Rules/TIEPrivilegedAccountIssues.yaml | TenableAD/Analytic Rules/TenableAdPrivilegedAccountIssues.yaml
+  x3  Alsid For AD/Analytic Rules/UserAccountIssues.yaml | Tenable App/Analytic Rules/TIEUserAccountIssues.yaml | TenableAD/Analytic Rules/TenableAdUserAccountIssues.yaml
+  x2  Azure Activity/Analytic Rules/AADHybridHealthADFSNewServer.yaml | Azure Activity/Analytic Rules/NRT-AADHybridHealthADFSNewServer.yaml
+  x2  Azure Activity/Analytic Rules/Creation_of_Expensive_Computes_in_Azure.yaml | Azure Activity/Analytic Rules/NRT_Creation_of_Expensive_Computes_in_Azure.yaml
+  x2  Azure Key Vault/Analytic Rules/KeyVaultSensitiveOperations.yaml | Azure Key Vault/Analytic Rules/NRT_KeyVaultSensitiveOperations.yaml
+  x2  AzureDevOpsAuditing/Analytic Rules/ADOAuditStreamDisabled.yaml | AzureDevOpsAuditing/Analytic Rules/NRT_ADOAuditStreamDisabled.yaml
+  x2  BloodHound Enterprise/Analytic Rules/LargeDefaultGroupsInPsRemoteUsersGroups.yaml | BloodHound Enterprise/Analytic Rules/LargeDefaultGroupsWithGenericallPrivileges.yaml
+  x2  Cloudflare/Analytic Rules/CloudflareBadClientIp.yaml | Cloudflare CCF/Analytic Rules/CloudflareCCFBadClientIp.yaml
+  x2  Cloudflare/Analytic Rules/CloudflareEmptyUA.yaml | Cloudflare CCF/Analytic Rules/CloudflareCCFEmptyUA.yaml
+  x2  Cloudflare/Analytic Rules/CloudflareMultipleErrorsSource.yaml | Cloudflare CCF/Analytic Rules/CloudflareCCFMultipleErrorsSource.yaml
+  x2  Cloudflare/Analytic Rules/CloudflareMultipleUAs.yaml | Cloudflare CCF/Analytic Rules/CloudflareCCFMultipleUAs.yaml
+  x2  Cloudflare/Analytic Rules/CloudflareUnexpectedCountry.yaml | Cloudflare CCF/Analytic Rules/CloudflareCCFUnexpectedCountry.yaml
+  x2  Cloudflare/Analytic Rules/CloudflareUnexpectedPost.yaml | Cloudflare CCF/Analytic Rules/CloudflareCCFUnexpectedPost.yaml
+  x2  Cloudflare/Analytic Rules/CloudflareUnexpectedRequest.yaml | Cloudflare CCF/Analytic Rules/CloudflareCCFUnexpectedRequest.yaml
+  x2  Cloudflare/Analytic Rules/CloudflareUnexpectedUrl.yaml | Cloudflare CCF/Analytic Rules/CloudflareCCFUnexpectedUrl.yaml
+  x2  Cloudflare/Analytic Rules/CloudflareWafThreatAllowed.yaml | Cloudflare CCF/Analytic Rules/CloudflareCCFWafThreatAllowed.yaml
+  x2  Cloudflare/Analytic Rules/CloudflareXSSProbingPattern.yaml | Cloudflare CCF/Analytic Rules/CloudflareCCFXSSProbingPattern.yaml
+  x2  GitHub/Analytic Rules/GitHub - Two Factor Authentication Disabled in GitHub.yaml | GitHub/Analytic Rules/NRT Two Factor Authentication Disabled.yaml
+  x2  Infoblox/Analytic Rules/Infoblox-SOCInsight-Detected-CDCSource.yaml | Infoblox SOC Insights/Analytic Rules/Infoblox-SOCInsightDetected-CDCSource.yaml
+  x2  Microsoft Entra ID/Analytic Rules/NRT_PrivlegedRoleAssignedOutsidePIM.yaml | Microsoft Entra ID/Analytic Rules/PrivlegedRoleAssignedOutsidePIM.yaml
+  x2  Theom/Analytic Rules/TRIS0032_Dark_Data_with_large_fin_value.yaml | Theom/Analytic Rules/TRIS0033_Least_priv_large_value_shadow_DB.yaml
+  x2  Windows Server DNS/Analytic Rules/DNS_Miners.yaml | Windows Server DNS/Analytic Rules/NRT_DNS_Related_To_Mining_Pools.yaml
+
+Near-duplicates (sketch >= 0.9, not identical): 45 pairs
+  template family: 10 rules in Azure SQL Database solution for sentinel
+  template family: 5 rules in Azure Firewall
+  template family: 5 rules in RedRays SAP Security Findings
+  template family: 3 rules in Cyble Vision
+  template family: 3 rules in Cyfirma Vulnerabilities Intel
+  template family: 3 rules in IoTOTThreatMonitoringwithDefenderforIoT
+  template family: 2 rules in Cayosoft Guardian
+  template family: 2 rules in Microsoft Entra ID
+  template family: 2 rules in SAP LogServ
+  template family: 2 rules in Syslog
+
+Cross-solution forks (0.75 <= sketch < 0.9): 20 pairs
+
+  0.89  A Trend Micro Vision One/Analytic Rules/Create Incident for XDR Alerts.yaml
+        B TrendAI Vision One(CCF)/Analytic Rules/TrendAIVisionOneWorkbenchIncident.yaml
+        A only: 'TrendMicro_XDR_WORKBENCH_CL'
+        B only: 'TrendAI_XDR_WORKBENCH_V2_CL'
+
+  0.79  A Threat Intelligence/Analytic Rules/DomainEntity_DnsEvents.yaml
+        B ThreatConnect/Analytic Rules/ThreatConnect_DomainEntity_DnsEvents.yaml
+        A only: '14d'
+        A only: 'where isnotempty(DomainName) | where TimeGenerated >= ago(ioc_lookBack)'
+        A only: 'Active == true and ExpirationDateTime > now()'
+        B only: '7d'
+        B only: 'where TimeGenerated >= ago(ioc_lookBack)'
+        B only: 'SourceSystem'
+
+  0.77  A Microsoft Entra ID/Analytic Rules/UserAssignedPrivilegedRole.yaml
+        B eDCRule/Analytic Rules/[Entra ID] Privileged Role Assigned to a New User.yaml
+        A only: 'EventInfo_Unseen | extend InitiatingAppName = tostring(InitiatedBy.app.displayName) | extend Initiat'
+        B only: '"MS-PIM"'
+        B only: '""'
+        B only: 'ActivityType=OperationName'
+
+  0.76  A Egress Defend/Analytic Rules/DangerousAttachmentReceived.yaml
+        B KnowBe4 Defend/Analytic Rules/KnowBe4DangerousAttachmentReceived.yaml
+        A only: 'DefendAuditData_v4'
+        B only: 'DefendAuditData'
+
+  0.75  A Microsoft Entra ID/Analytic Rules/UserAssignedNewPrivilegedRole.yaml
+        B eDCRule/Analytic Rules/[Entra ID] Privileged Role Assigned to User.yaml
+        A only: '"MS-PIM-Fairfax"'
+        B only: 'where Initiator != "MS-PIM"'
+        B only: '""'
+        B only: 'ActivityType=OperationName'
+
+  0.71  A Tenable App/Analytic Rules/TIEUserAccountIssues.yaml
+        B TenableAD/Analytic Rules/TenableAdPasswordIssues.yaml
+        A only: '"C-ACCOUNTS-DANG-SID-HISTORY"'
+        A only: '"C-PRE-WIN2000-ACCESS-MEMBERS"'
+        A only: '"C-SLEEPING-ACCOUNTS"'
+        B only: '"C-CLEARTEXT-PASSWORD"'
+        B only: '"C-USER-REVER-PWDS"'
+        B only: '"C-PASSWORD-POLICY"'
+
+  0.71  A Tenable App/Analytic Rules/TIEPasswordIssues.yaml
+        B TenableAD/Analytic Rules/TenableAdUserAccountIssues.yaml
+        A only: '"C-CLEARTEXT-PASSWORD"'
+        A only: '"C-USER-REVER-PWDS"'
+        A only: '"C-PASSWORD-POLICY"'
+        B only: '"C-ACCOUNTS-DANG-SID-HISTORY"'
+        B only: '"C-PRE-WIN2000-ACCESS-MEMBERS"'
+        B only: '"C-SLEEPING-ACCOUNTS"'
+
+  0.71  A Tenable App/Analytic Rules/TIEPasswordIssues.yaml
+        B TenableAD/Analytic Rules/TenableAdADAttacksPathways.yaml
+        A only: '"C-CLEARTEXT-PASSWORD"'
+        A only: '"C-PASSWORD-DONT-EXPIRE"'
+        A only: '"C-USER-REVER-PWDS"'
+        B only: '"C-PRIV-ACCOUNTS-SPN"'
+        B only: '"C-SDPROP-CONSISTENCY"'
+        B only: '"C-DANG-PRIMGROUPID"'
+
+  0.71  A Tenable App/Analytic Rules/TIEADAttacksPathways.yaml
+        B TenableAD/Analytic Rules/TenableAdPasswordIssues.yaml
+        A only: '"C-PRIV-ACCOUNTS-SPN"'
+        A only: '"C-SDPROP-CONSISTENCY"'
+        A only: '"C-DANG-PRIMGROUPID"'
+        B only: '"C-CLEARTEXT-PASSWORD"'
+        B only: '"C-PASSWORD-DONT-EXPIRE"'
+        B only: '"C-USER-REVER-PWDS"'
+
+  0.71  A OracleWebLogicServer/Analytic Rules/OracleWebLogicMultipleClientErrorsFromSingleIP.yaml
+        B Tomcat/Analytic Rules/TomcatMultipleClientErrorsFromSingleIP.yaml
+        A only: 'OracleWebLogicServerEvent'
+        B only: 'TomcatEvent'
+
+  0.71  A Alsid For AD/Analytic Rules/UserAccountIssues.yaml
+        B TenableAD/Analytic Rules/TenableAdPasswordIssues.yaml
+        A only: '"C-ACCOUNTS-DANG-SID-HISTORY"'
+        A only: '"C-PRE-WIN2000-ACCESS-MEMBERS"'
+        A only: '"C-SLEEPING-ACCOUNTS"'
+        B only: '"C-CLEARTEXT-PASSWORD"'
+        B only: '"C-USER-REVER-PWDS"'
+        B only: '"C-PASSWORD-POLICY"'
+
+  0.71  A Alsid For AD/Analytic Rules/UserAccountIssues.yaml
+        B Tenable App/Analytic Rules/TIEPasswordIssues.yaml
+        A only: '"C-ACCOUNTS-DANG-SID-HISTORY"'
+        A only: '"C-PRE-WIN2000-ACCESS-MEMBERS"'
+        A only: '"C-SLEEPING-ACCOUNTS"'
+        B only: '"C-CLEARTEXT-PASSWORD"'
+        B only: '"C-USER-REVER-PWDS"'
+        B only: '"C-PASSWORD-POLICY"'
+
+  0.71  A Alsid For AD/Analytic Rules/PasswordIssues.yaml
+        B TenableAD/Analytic Rules/TenableAdUserAccountIssues.yaml
+        A only: '"C-CLEARTEXT-PASSWORD"'
+        A only: '"C-USER-REVER-PWDS"'
+        A only: '"C-PASSWORD-POLICY"'
+        B only: '"C-ACCOUNTS-DANG-SID-HISTORY"'
+        B only: '"C-PRE-WIN2000-ACCESS-MEMBERS"'
+        B only: '"C-SLEEPING-ACCOUNTS"'
+
+  0.71  A Alsid For AD/Analytic Rules/PasswordIssues.yaml
+        B TenableAD/Analytic Rules/TenableAdADAttacksPathways.yaml
+        A only: '"C-CLEARTEXT-PASSWORD"'
+        A only: '"C-PASSWORD-DONT-EXPIRE"'
+        A only: '"C-USER-REVER-PWDS"'
+        B only: '"C-PRIV-ACCOUNTS-SPN"'
+        B only: '"C-SDPROP-CONSISTENCY"'
+        B only: '"C-DANG-PRIMGROUPID"'
+
+  0.71  A Alsid For AD/Analytic Rules/PasswordIssues.yaml
+        B Tenable App/Analytic Rules/TIEUserAccountIssues.yaml
+        A only: '"C-CLEARTEXT-PASSWORD"'
+        A only: '"C-USER-REVER-PWDS"'
+        A only: '"C-PASSWORD-POLICY"'
+        B only: '"C-ACCOUNTS-DANG-SID-HISTORY"'
+        B only: '"C-PRE-WIN2000-ACCESS-MEMBERS"'
+        B only: '"C-SLEEPING-ACCOUNTS"'
+
+  0.71  A Alsid For AD/Analytic Rules/PasswordIssues.yaml
+        B Tenable App/Analytic Rules/TIEADAttacksPathways.yaml
+        A only: '"C-CLEARTEXT-PASSWORD"'
+        A only: '"C-PASSWORD-DONT-EXPIRE"'
+        A only: '"C-USER-REVER-PWDS"'
+        B only: '"C-PRIV-ACCOUNTS-SPN"'
+        B only: '"C-SDPROP-CONSISTENCY"'
+        B only: '"C-DANG-PRIMGROUPID"'
+
+  0.71  A Alsid For AD/Analytic Rules/ADAttacksPathways.yaml
+        B TenableAD/Analytic Rules/TenableAdPasswordIssues.yaml
+        A only: '"C-PRIV-ACCOUNTS-SPN"'
+        A only: '"C-SDPROP-CONSISTENCY"'
+        A only: '"C-DANG-PRIMGROUPID"'
+        B only: '"C-CLEARTEXT-PASSWORD"'
+        B only: '"C-PASSWORD-DONT-EXPIRE"'
+        B only: '"C-USER-REVER-PWDS"'
+
+  0.71  A Alsid For AD/Analytic Rules/ADAttacksPathways.yaml
+        B Tenable App/Analytic Rules/TIEPasswordIssues.yaml
+        A only: '"C-PRIV-ACCOUNTS-SPN"'
+        A only: '"C-SDPROP-CONSISTENCY"'
+        A only: '"C-DANG-PRIMGROUPID"'
+        B only: '"C-CLEARTEXT-PASSWORD"'
+        B only: '"C-PASSWORD-DONT-EXPIRE"'
+        B only: '"C-USER-REVER-PWDS"'
+
+  0.69  A Microsoft Entra ID/Analytic Rules/PIMElevationRequestRejected.yaml
+        B eDCRule/Analytic Rules/[Entra ID] Privilege Elevation Request Denied.yaml
+        A only: "AuditLogs | where ActivityDisplayName =~'Add member to role request denied (PIM activation)' | mv-ap"
+        B only: 'InitiatingUser = tostring(InitiatedBy.user.userPrincipalName)'
+        B only: '""'
+        B only: '"Entra ID"'
+
+  0.66  A Microsoft Entra ID/Analytic Rules/NRT_PIMElevationRequestRejected.yaml
+        B eDCRule/Analytic Rules/[Entra ID] Privilege Elevation Request Denied.yaml
+        A only: 'ResultReason'
+        A only: '"RoleAssignmentExists"'
+        B only: 'where isnotempty(InitiatedBy.user)'
+        B only: 'InitiatingUser = tostring(InitiatedBy.user.userPrincipalName)'
+        B only: '""'
+
+34.2s
