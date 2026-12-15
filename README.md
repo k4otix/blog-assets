@@ -11,7 +11,7 @@ Each post lives in its own self-contained folder under a topic directory with it
 | Post | Link | Code |
 |---|---|---|
 | Part 1: Deep KQL Analysis with Kustology | [Medium](https://medium.com/detect-fyi/deep-kql-analysis-with-kustology-f07de9b02829) | *(examples in [k4otix/kustology](https://github.com/k4otix/kustology))* |
-| Part 2: Why Valid KQL Fails in Production | *(coming soon)* | [`kustology/part_2_ir_analyzers/`](kustology/part_2_ir_analyzers/) |
+| Part 2: Why Valid KQL Fails in Production | [Medium](https://medium.com/detect-fyi/why-valid-kql-fails-in-production-b0035d277875) | [`kustology/part_2_ir_analyzers/`](kustology/part_2_ir_analyzers/) |
 
 <!-- Add new topics as ### headings above -->
 

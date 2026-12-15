@@ -2,6 +2,7 @@
 
 Companion scripts, tests, and pinned outputs for Part 2 of the [Kustology](https://github.com/k4otix/kustology) blog series, running three Tier-2 IR analyzers (lineage, semantic hashing, and structural contradictions with deployment context) across Microsoft Sentinel's public catalog.
 
+- **Post:** [Why Valid KQL Fails in Production](https://medium.com/detect-fyi/why-valid-kql-fails-in-production-b0035d277875)
 - **Part 1:** [Deep KQL Analysis with Kustology](https://medium.com/detect-fyi/deep-kql-analysis-with-kustology-f07de9b02829)
 - **Code:** [`sentinel_audit/`](sentinel_audit/)
 - **Saved outputs & figures:** [`sentinel_audit/out/`](sentinel_audit/out/)
